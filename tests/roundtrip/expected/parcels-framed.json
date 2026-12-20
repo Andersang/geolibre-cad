@@ -1,0 +1,29 @@
+{
+  "insunits": 6,
+  "layers": {
+    "Parcels": {
+      "true_color": 3355443
+    },
+    "Parcels-FILL": {
+      "true_color": 13421772
+    }
+  },
+  "entities": [
+    {
+      "type": "INSERT",
+      "layer": "Parcels",
+      "block": "F_Parcels_1"
+    }
+  ],
+  "blocks": {
+    "F_Parcels_1": {
+      "entities": [
+        {
+          "type": "HATCH",
+          "layer": "Parcels-FILL",
+          "transparency": 0.6
+        }
+      ]
+    }
+  }
+}

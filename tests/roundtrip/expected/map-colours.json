@@ -1,0 +1,145 @@
+{
+  "insunits": 6,
+  "layers": {
+    "Buildings": {
+      "true_color": 15079755,
+      "aci": 240
+    },
+    "Buildings-FILL": {
+      "true_color": 15079755,
+      "aci": 240
+    },
+    "Trees": {
+      "true_color": 3355443
+    }
+  },
+  "entities": [
+    {
+      "type": "LWPOLYLINE",
+      "layer": "Buildings",
+      "closed": true,
+      "lngLat": [
+        [103.85, 1.29],
+        [103.8501, 1.29],
+        [103.8501, 1.2901],
+        [103.85, 1.2901]
+      ],
+      "true_color": 4456788,
+      "color": 216
+    },
+    {
+      "type": "HATCH",
+      "layer": "Buildings-FILL",
+      "lngLat": [
+        [103.85, 1.29],
+        [103.8501, 1.29],
+        [103.8501, 1.2901],
+        [103.85, 1.2901]
+      ],
+      "true_color": 4456788,
+      "color": 216
+    },
+    {
+      "type": "LWPOLYLINE",
+      "layer": "Buildings",
+      "closed": true,
+      "lngLat": [
+        [103.851, 1.29],
+        [103.8511, 1.29],
+        [103.8511, 1.2901],
+        [103.851, 1.2901]
+      ],
+      "true_color": 3887755,
+      "color": 165
+    },
+    {
+      "type": "HATCH",
+      "layer": "Buildings-FILL",
+      "lngLat": [
+        [103.851, 1.29],
+        [103.8511, 1.29],
+        [103.8511, 1.2901],
+        [103.851, 1.2901]
+      ],
+      "true_color": 3887755,
+      "color": 165
+    },
+    {
+      "type": "LWPOLYLINE",
+      "layer": "Buildings",
+      "closed": true,
+      "lngLat": [
+        [103.852, 1.29],
+        [103.8521, 1.29],
+        [103.8521, 1.2901],
+        [103.852, 1.2901]
+      ],
+      "true_color": 6211938,
+      "color": 103
+    },
+    {
+      "type": "HATCH",
+      "layer": "Buildings-FILL",
+      "lngLat": [
+        [103.852, 1.29],
+        [103.8521, 1.29],
+        [103.8521, 1.2901],
+        [103.852, 1.2901]
+      ],
+      "true_color": 6211938,
+      "color": 103
+    },
+    {
+      "type": "LWPOLYLINE",
+      "layer": "Buildings",
+      "closed": true,
+      "lngLat": [
+        [103.853, 1.29],
+        [103.8531, 1.29],
+        [103.8531, 1.2901],
+        [103.853, 1.2901]
+      ],
+      "true_color": 16639781,
+      "color": 2
+    },
+    {
+      "type": "HATCH",
+      "layer": "Buildings-FILL",
+      "lngLat": [
+        [103.853, 1.29],
+        [103.8531, 1.29],
+        [103.8531, 1.2901],
+        [103.853, 1.2901]
+      ],
+      "true_color": 16639781,
+      "color": 2
+    },
+    {
+      "type": "INSERT",
+      "layer": "Trees",
+      "block": "M_Trees",
+      "lngLat": [[103.86, 1.29]],
+      "true_color": 16711680,
+      "color": 1
+    },
+    {
+      "type": "INSERT",
+      "layer": "Trees",
+      "block": "M_Trees",
+      "lngLat": [[103.861, 1.29]],
+      "true_color": null
+    }
+  ],
+  "blocks": {
+    "M_Trees": {
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "layer": "Trees",
+          "color": 0,
+          "true_color": null
+        }
+      ]
+    }
+  }
+}

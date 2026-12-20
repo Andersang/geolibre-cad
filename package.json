@@ -1,0 +1,54 @@
+{
+  "name": "geolibre-cad",
+  "version": "0.1.0",
+  "description": "Draw CAD geometry on GeoLibre maps and export layers to DXF (AutoCAD / BricsCAD / QCAD) with companion images.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:geolibre",
+    "build:geolibre": "vite build --config vite.geolibre.config.ts",
+    "package:geolibre": "npm run build:geolibre && node scripts/package-geolibre-plugin.mjs",
+    "registry:entry": "node scripts/registry-entry.mjs",
+    "install:geolibre": "npm run build:geolibre && node scripts/install-geolibre-plugin.mjs",
+    "serve:geolibre": "node scripts/serve-geolibre-plugin.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest --run --project unit",
+    "test:roundtrip": "vitest --run --project roundtrip",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "license": "AGPL-3.0-or-later",
+  "peerDependencies": {
+    "maplibre-gl": ">=3.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@maplibre/maplibre-gl-style-spec": "^27.6.0",
+    "@playwright/test": "^1.66.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.12",
+    "@types/rbush": "^4.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "maplibre-gl": "^6.23.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@flatten-js/core": "^1.7.1",
+    "@tarikjabiri/dxf": "^2.10.1",
+    "dxf-parser": "^1.1.2",
+    "earcut": "^3.2.5",
+    "fflate": "^0.8.4",
+    "polygon-clipping": "^0.15.7",
+    "proj4": "^2.23.0",
+    "rbush": "^4.0.1"
+  }
+}

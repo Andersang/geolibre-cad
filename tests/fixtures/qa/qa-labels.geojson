@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gate A",
+        "id": 0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [103.8505, 1.2895]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pump house",
+        "id": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [103.8555, 1.2955]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Café",
+        "id": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [103.8595, 1.2995]
+      }
+    }
+  ]
+}

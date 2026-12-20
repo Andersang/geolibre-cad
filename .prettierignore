@@ -1,0 +1,11 @@
+node_modules
+dist
+geolibre-plugin/dist
+geolibre-plugin/*.zip
+coverage
+package-lock.json
+docs
+.superpowers
+tmp
+playwright-report
+test-results

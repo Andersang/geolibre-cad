@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GeoLibre CAD end-to-end harness</title>
+    <style>
+      :root {
+        --foreground: 222 47% 11%;
+        --background: 0 0% 100%;
+        --muted: 210 40% 96%;
+        --border: 214 32% 91%;
+        --primary: 221 83% 53%;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        font-family: sans-serif;
+      }
+      #map {
+        width: 800px;
+        height: 600px;
+      }
+      #side {
+        width: 420px;
+        height: 100vh;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="side">
+      <div id="toolbar"></div>
+      <div id="panel"></div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

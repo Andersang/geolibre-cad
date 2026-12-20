@@ -1,0 +1,9 @@
+{
+  "id": "geolibre-cad",
+  "name": "GeoLibre CAD",
+  "version": "0.1.0",
+  "minGeoLibreVersion": "3.14.0",
+  "license": "AGPL-3.0-or-later",
+  "entry": "dist/index.js",
+  "description": "Draw CAD geometry on GeoLibre maps and export layers to DXF (AutoCAD / BricsCAD / QCAD) with companion images."
+}

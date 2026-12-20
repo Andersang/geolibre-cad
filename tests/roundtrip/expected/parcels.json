@@ -1,0 +1,67 @@
+{
+  "insunits": 6,
+  "layers": {
+    "Parcels": {
+      "true_color": 3355443
+    },
+    "Parcels-FILL": {
+      "true_color": 13421772
+    }
+  },
+  "entities": [
+    {
+      "type": "INSERT",
+      "layer": "Parcels",
+      "block": "F_Parcels_1",
+      "lngLat": [[103.85, 1.29]],
+      "attribs": {
+        "NAME": "Lot 1",
+        "AREA": "12300",
+        "GL_ID": "P1"
+      },
+      "invisible_attribs": ["NAME", "AREA", "GL_ID"],
+      "seqend_count": 1
+    },
+    {
+      "type": "INSERT",
+      "layer": "Parcels",
+      "block": "F_Parcels_2",
+      "lngLat": [[103.852, 1.29]],
+      "attribs": {
+        "NAME": "Lot 2",
+        "AREA": "4100",
+        "GL_ID": "1"
+      },
+      "seqend_count": 1
+    }
+  ],
+  "blocks": {
+    "F_Parcels_1": {
+      "attdefs": {
+        "NAME": true,
+        "AREA": true,
+        "GL_ID": true
+      },
+      "entities": [
+        {
+          "type": "LWPOLYLINE",
+          "layer": "Parcels",
+          "closed": true
+        },
+        {
+          "type": "HATCH",
+          "layer": "Parcels-FILL",
+          "path_flags": [3, 2]
+        }
+      ]
+    },
+    "F_Parcels_2": {
+      "entities": [
+        {
+          "type": "HATCH",
+          "layer": "Parcels-FILL"
+        }
+      ]
+    }
+  }
+}

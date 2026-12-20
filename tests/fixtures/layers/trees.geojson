@@ -1,0 +1,36 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "T1",
+      "properties": {
+        "species": "Rain tree",
+        "height": 18.5,
+        "tags": ["a", "b"],
+        "heritage": true
+      },
+      "geometry": { "type": "Point", "coordinates": [103.8501, 1.2901] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "species": "Tembusu", "height": 12, "tags": [], "heritage": false },
+      "geometry": { "type": "Point", "coordinates": [103.8502, 1.2902, 3] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "species": "Angsana", "height": null, "tags": { "x": 1 }, "heritage": null },
+      "geometry": { "type": "Point", "coordinates": [103.8503, 1.2903] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "species": "Saga", "height": "7", "tags": null, "heritage": false },
+      "geometry": { "type": "Point", "coordinates": [103.86, 1.3] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "species": "Sea almond", "height": 9, "tags": ["c"], "heritage": false },
+      "geometry": { "type": "Point", "coordinates": [103.861, 1.301] }
+    }
+  ]
+}

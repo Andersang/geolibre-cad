@@ -1,0 +1,503 @@
+/* GeoLibre CAD panel. Every class starts with gce-; colours come only from GeoLibre's tokens.
+   Warnings and errors are marked by weight, a primary-coloured edge and a prefix symbol. */
+
+.gce-panel,
+.gce-panel *,
+.gce-panel *::before,
+.gce-panel *::after {
+  box-sizing: border-box;
+}
+
+.gce-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+
+.gce-section {
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 10px;
+}
+
+.gce-heading {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: hsl(var(--foreground));
+  opacity: 0.75;
+}
+
+.gce-body,
+.gce-rows,
+.gce-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gce-subgroup {
+  padding-left: 8px;
+  border-left: 2px solid hsl(var(--border));
+}
+
+.gce-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.gce-row + .gce-row {
+  border-top: 1px dashed hsl(var(--border));
+}
+
+.gce-row-title {
+  font-weight: 500;
+}
+
+.gce-row-controls,
+.gce-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.gce-row-controls {
+  padding-left: 22px;
+}
+
+.gce-off {
+  opacity: 0.55;
+}
+
+.gce-disabled {
+  opacity: 0.55;
+}
+
+.gce-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gce-field[hidden],
+.gce-panel [hidden] {
+  display: none;
+}
+
+.gce-label {
+  white-space: nowrap;
+}
+
+.gce-input,
+.gce-select,
+.gce-textarea {
+  font: inherit;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+  padding: 2px 4px;
+  min-width: 0;
+}
+
+.gce-number {
+  width: 6em;
+}
+
+.gce-select {
+  max-width: 100%;
+}
+
+.gce-textarea {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.gce-subgroup .gce-field:has(.gce-textarea) {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.gce-button {
+  font: inherit;
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.gce-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.gce-primary {
+  width: 100%;
+  color: hsl(var(--primary-foreground, var(--background)));
+  background: hsl(var(--primary, var(--foreground)));
+  border: 1px solid hsl(var(--primary, var(--foreground)));
+  font-weight: 600;
+  padding: 6px 16px;
+}
+
+.gce-primary:disabled {
+  opacity: 0.65;
+}
+
+.gce-fields {
+  display: inline-block;
+}
+
+.gce-fields > .gce-field {
+  display: flex;
+  padding-left: 12px;
+}
+
+.gce-fields-summary {
+  cursor: pointer;
+}
+
+.gce-reason,
+.gce-note,
+.gce-size,
+.gce-empty,
+.gce-progress {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.gce-reason {
+  padding-left: 22px;
+  font-style: italic;
+}
+
+.gce-warning,
+.gce-error {
+  margin: 0;
+  padding-left: 6px;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  border-left: 3px solid hsl(var(--primary));
+}
+
+.gce-warning::before {
+  content: "⚠ ";
+}
+
+.gce-error::before {
+  content: "✕ ";
+}
+
+.gce-oversize {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding-left: 22px;
+  font-size: 12px;
+}
+
+.gce-combined-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+  background: hsl(var(--muted) / 0.35);
+}
+
+.gce-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gce-export-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  background: hsl(var(--background));
+  border-top: 1px solid hsl(var(--border));
+}
+
+.gce-result,
+.gce-message {
+  margin: 0;
+}
+
+.gce-warnings {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.gce-warnings:empty {
+  display: none;
+}
+
+.gce-floating {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  z-index: 1000;
+  width: 380px;
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+}
+
+.gce-floating-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid hsl(var(--border));
+  font-weight: 600;
+}
+
+.gce-ctrl-button {
+  font-size: 11px;
+  font-weight: 700;
+  width: auto;
+  padding: 0 6px;
+}
+
+/* Tabs. */
+
+.gce-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.gce-tab {
+  font: inherit;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 4px 12px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.gce-tab[aria-selected="true"] {
+  border-bottom-color: hsl(var(--primary));
+  opacity: 1;
+}
+
+.gce-tab:focus-visible,
+.gce-tool:focus-visible,
+.gce-aci:focus-visible,
+.gce-button:focus-visible,
+.gce-input:focus-visible,
+.gce-select:focus-visible,
+.gce-textarea:focus-visible,
+.gce-check:focus-visible,
+.gce-radio:focus-visible {
+  outline: 2px solid hsl(var(--primary, var(--foreground)));
+  outline-offset: 1px;
+}
+
+.gce-tabpanel,
+.gce-draw,
+.gce-export {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Draw tab. */
+
+.gce-drawing-crs,
+.gce-tools,
+.gce-command-line,
+.gce-snap-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gce-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 6px;
+  padding: 4px 6px 6px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+}
+
+.gce-tool-legend {
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.gce-tool {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+}
+
+.gce-command-prompt {
+  margin: 0;
+  min-height: 1.4em;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.gce-command-input {
+  flex: 1;
+  font-family: ui-monospace, monospace;
+}
+
+.gce-command-line .gce-field {
+  display: flex;
+}
+
+.gce-command-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  opacity: 0.8;
+}
+
+.gce-draw-message {
+  margin: 0;
+  font-size: 12px;
+}
+
+.gce-load-note {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.gce-layer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.gce-layer-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  opacity: 0.75;
+  padding: 2px;
+}
+
+.gce-layer-table td {
+  padding: 2px;
+  vertical-align: middle;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.gce-layer-name {
+  width: 7em;
+}
+
+.gce-colour-cell {
+  position: relative;
+}
+
+.gce-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+.gce-chip {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 2px;
+}
+
+.gce-color-picker {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 260px;
+  padding: 6px;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+}
+
+.gce-aci-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 1px;
+}
+
+.gce-aci {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid hsl(var(--border));
+  cursor: pointer;
+}
+
+.gce-aci[aria-pressed="true"] {
+  outline: 2px solid hsl(var(--primary, var(--foreground)));
+  outline-offset: -1px;
+}
+
+.gce-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-left: 3px solid hsl(var(--primary));
+}
+
+.gce-import-dialog {
+  padding: 6px 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+}
+
+.gce-survey-result,
+.gce-survey-info {
+  margin: 0;
+}

@@ -1,0 +1,19 @@
+{
+  "insunits": 6,
+  "layers": { "道路": { "true_color": 3355443 } },
+  "entities": [
+    {
+      "type": "INSERT",
+      "layer": "道路",
+      "lngLat": [[103.85, 1.29]],
+      "attribs": { "NAME": "Jalan Besar", "SPECIES": "樹", "NOTE": "first second", "GL_ID": "0" },
+      "invisible_attribs": ["NAME", "SPECIES", "NOTE", "GL_ID"]
+    },
+    {
+      "type": "INSERT",
+      "layer": "道路",
+      "lngLat": [[103.851, 1.291]],
+      "attribs": { "NAME": "道路", "SPECIES": "Rain tree", "NOTE": "tab here", "GL_ID": "1" }
+    }
+  ]
+}

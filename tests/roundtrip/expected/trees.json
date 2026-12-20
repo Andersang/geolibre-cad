@@ -1,0 +1,33 @@
+{
+  "insunits": 6,
+  "layers": { "Trees": { "true_color": 3355443, "lineweight": 50 } },
+  "entities": [
+    {
+      "type": "INSERT",
+      "layer": "Trees",
+      "block": "M_Trees",
+      "lngLat": [[103.8501, 1.2901]],
+      "attribs": {
+        "SPECIES": "Rain tree",
+        "HEIGHT": "18.5",
+        "TAGS": "[\"a\",\"b\"]",
+        "GL_ID": "T1"
+      },
+      "invisible_attribs": ["SPECIES", "HEIGHT", "TAGS", "GL_ID"]
+    },
+    {
+      "type": "INSERT",
+      "layer": "Trees",
+      "block": "M_Trees",
+      "lngLat": [[103.8503, 1.2903]],
+      "attribs": { "SPECIES": "Angsana", "HEIGHT": "", "TAGS": "{\"x\":1}", "GL_ID": "2" },
+      "invisible_attribs": ["SPECIES", "HEIGHT", "TAGS", "GL_ID"]
+    }
+  ],
+  "blocks": {
+    "M_Trees": {
+      "attdefs": { "SPECIES": true, "HEIGHT": true, "TAGS": true, "GL_ID": true },
+      "entities": [{ "type": "LWPOLYLINE", "layer": "Trees", "closed": true }]
+    }
+  }
+}

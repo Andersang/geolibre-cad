@@ -1,0 +1,31 @@
+{
+  "insunits": 6,
+  "layers": {
+    "Roads": { "true_color": 3355443, "lineweight": 50 },
+    "Roads-TEXT": {}
+  },
+  "entities": [
+    {
+      "type": "LWPOLYLINE",
+      "layer": "Roads",
+      "closed": false,
+      "lngLat": [
+        [103.85, 1.292],
+        [103.853, 1.2925]
+      ]
+    },
+    {
+      "type": "POLYLINE",
+      "layer": "Roads",
+      "closed": false,
+      "lngLat": [
+        [103.85, 1.296, 10],
+        [103.851, 1.296, 12.5],
+        [103.852, 1.2965, 15]
+      ]
+    },
+    { "type": "TEXT", "layer": "Roads-TEXT", "text": "Jalan Besar" },
+    { "type": "TEXT", "layer": "Roads-TEXT", "text": "道路" },
+    { "type": "TEXT", "layer": "Roads-TEXT", "text": "Flyover" }
+  ]
+}

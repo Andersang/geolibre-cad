@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "case": "null geometry" },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": { "case": "empty coordinates" },
+      "geometry": { "type": "LineString", "coordinates": [] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "case": "non-numeric coordinate (NaN after parsing)" },
+      "geometry": { "type": "Point", "coordinates": [null, 1.29] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "case": "ring with 3 positions" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [103.85, 1.29],
+            [103.851, 1.29],
+            [103.85, 1.29]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "case": "valid" },
+      "geometry": { "type": "Point", "coordinates": [103.85, 1.29] }
+    }
+  ]
+}

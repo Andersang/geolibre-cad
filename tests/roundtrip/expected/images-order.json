@@ -1,0 +1,35 @@
+{
+  "insunits": 6,
+  "layers": {
+    "IMAGES": {},
+    "Parcels": {}
+  },
+  "images_first": true,
+  "entities": [
+    {
+      "type": "IMAGE",
+      "layer": "IMAGES",
+      "image_flags": 11,
+      "image": {
+        "path": "images/a.png",
+        "width": 100,
+        "height": 50
+      }
+    },
+    {
+      "type": "IMAGE",
+      "layer": "IMAGES",
+      "image_flags": 3,
+      "image": {
+        "path": "images/b.jpg",
+        "width": 100,
+        "height": 50
+      }
+    },
+    {
+      "type": "LWPOLYLINE",
+      "layer": "Parcels",
+      "closed": true
+    }
+  ]
+}

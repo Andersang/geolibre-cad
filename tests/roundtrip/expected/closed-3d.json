@@ -1,0 +1,16 @@
+{
+  "insunits": 6,
+  "layers": { "Ridge": { "true_color": 16711680, "aci": 1, "lineweight": 25 } },
+  "entities": [
+    {
+      "type": "POLYLINE",
+      "layer": "Ridge",
+      "closed": true,
+      "lngLat": [
+        [103.85, 1.29, 1],
+        [103.851, 1.29, 2],
+        [103.851, 1.291, 3]
+      ]
+    }
+  ]
+}

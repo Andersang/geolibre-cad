@@ -1,0 +1,60 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 101,
+      "properties": { "name": "Jalan Besar", "lanes": 2 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [103.85, 1.292],
+          [103.853, 1.2925]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102,
+      "properties": { "name": "道路", "lanes": 4 },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [103.854, 1.293],
+            [103.851, 1.2935]
+          ],
+          [
+            [103.851, 1.294],
+            [103.852, 1.295]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 103,
+      "properties": { "name": "Flyover", "lanes": 2 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [103.85, 1.296, 10],
+          [103.851, 1.296, 12.5],
+          [103.852, 1.2965, 15]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 104,
+      "properties": { "name": "", "lanes": 1 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [103.85, 1.297],
+          [103.851, 1.297]
+        ]
+      }
+    }
+  ]
+}
