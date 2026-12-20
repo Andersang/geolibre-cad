@@ -1,6 +1,6 @@
 /**
- * Ctrl+Z / Ctrl+Y undo and redo of the drawing while the CAD panel or the map has focus (ruling
- * R-18a), and the focus rule the Delete key shares. GeoLibre's own undo listens on the window in
+ * Ctrl+Z / Ctrl+Y undo and redo of the drawing while the CAD panel or the map has focus,
+ * and the focus rule the Delete key shares. GeoLibre's own undo listens on the window in
  * the bubble phase and skips prevented events, so this listener runs first (capture phase) and
  * prevents only the keys it takes.
  * @packageDocumentation

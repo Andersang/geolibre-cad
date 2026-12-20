@@ -173,7 +173,7 @@ export function siteSection(ctx: PanelContext): Section {
     else ctx.message("The map view isn't available. Try again once the map has loaded.", true);
   });
   // Squares the drawing to the sheet: a base rotation of minus the frame rotation makes the
-  // SHEET axis-aligned in local coordinates (ruling R26). The sheet stays put on the map.
+  // SHEET axis-aligned in local coordinates. The sheet stays put on the map.
   const useRotation = buttonEl("useFrameRotation", "Use frame rotation", () => {
     ctx.update((s) =>
       s.boundary.kind === "paper" && s.basePoint.kind === "point"

@@ -236,7 +236,7 @@ function reconcileCrs(raw: unknown): CrsChoice {
     const code = get(raw, "code");
     const proj4 = get(raw, "proj4");
     if (kind === "auto-utm") return { kind };
-    // EPSG:4326 is no longer offered (ruling R24); a stored choice falls back to Auto-UTM.
+    // EPSG:4326 is no longer offered; a stored choice falls back to Auto-UTM.
     if (
       kind === "epsg" &&
       typeof code === "number" &&

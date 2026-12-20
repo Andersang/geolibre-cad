@@ -108,7 +108,7 @@ describe("LINE", () => {
     expect(run.done()).toBe(false);
   });
 
-  it("keeps the segments drawn so far on Esc, as one LINE step (ruling R-F2)", () => {
+  it("keeps the segments drawn so far on Esc, as one LINE step", () => {
     const run = runCommand(createLineCommand());
     run.click([0, 0]);
     run.click([10, 0]);

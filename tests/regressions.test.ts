@@ -33,7 +33,7 @@ import { makeMockApp, makeMockMap } from "./helpers/mock-app";
 
 const SVY21 = { kind: "epsg", code: 3414 } as const;
 
-describe("0.1.2 regressions: core draw", () => {
+describe("regressions: core draw", () => {
   it("snaps polar tracking in the lower half-plane to multiples from east", () => {
     const settings = {
       ...DEFAULT_SNAP_SETTINGS,
@@ -171,7 +171,7 @@ describe("0.1.2 regressions: core draw", () => {
   });
 });
 
-describe("0.1.2 regressions: core export/import", () => {
+describe("regressions: core export/import", () => {
   it("resolves DXF lineweight ByLayer (-1) vs ByBlock (-2) and guards prototype block names", () => {
     const state: WalkState = {
       blocks: {
@@ -309,7 +309,7 @@ describe("0.1.2 regressions: core export/import", () => {
   });
 });
 
-describe("0.1.2 regressions: host and UI", () => {
+describe("regressions: host and UI", () => {
   it("guards ARC radius overflow against NaN centres", () => {
     const run = runCommand(createArcCommand());
     run.click([0, 0]);

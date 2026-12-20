@@ -11,7 +11,7 @@ const MAX_EXTENT_M = 500_000;
 /** Mean metres per degree of latitude, used for the extent estimate. */
 const METRES_PER_DEGREE = 111_320;
 
-/** What the user is told when a CRS is geographic or not in metres (ruling R24). */
+/** What the user is told when a CRS is geographic or not in metres. */
 export const NON_METRIC_CRS_MESSAGE =
   "This CRS uses degrees or non-metre units. Choose a projected CRS in metres.";
 

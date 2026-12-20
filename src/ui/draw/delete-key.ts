@@ -1,5 +1,5 @@
 /**
- * The Delete key erases the selection (ruling C-2), with the same focus scope as the undo keys.
+ * The Delete key erases the selection, with the same focus scope as the undo keys.
  * @packageDocumentation
  */
 

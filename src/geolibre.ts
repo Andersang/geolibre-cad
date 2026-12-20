@@ -16,6 +16,7 @@ import { createController, type Command, type Controller } from "./host/draw/con
 import { createCadLayerSync, type CadLayerSync } from "./host/draw/layers";
 import { createGeoLibreSnap, type GeoLibreSnap } from "./host/draw/geolibre-snap";
 import { currentMap } from "./host/draw/map-interaction";
+import { bindGrips } from "./host/draw/grips";
 import { bindPickFirst } from "./host/draw/pick-first";
 import { createReferenceSnapSources } from "./host/draw/reference-snap";
 import {
@@ -279,18 +280,26 @@ function startDrawing(app: HostApp): () => void {
   };
   const unbindKeys = bindUndoKeys(store, controller, scopes);
   const unbindDelete = bindDeleteKey(selection, controller, scopes);
+  const grips = bindGrips(app, {
+    store,
+    selection,
+    controller,
+    projector,
+    mapToolActive: () => activeMapTool(app),
+  });
   const startPickFirst = (): (() => void) =>
     bindPickFirst(app, {
       store,
       selection,
       projector,
-      isRunning: () => controller.isRunning(),
+      isRunning: () => controller.isRunning() || grips.ownsClick(),
       mapToolActive: () => activeMapTool(app),
     });
   drawingParts = { store, sync, controller, selection, commands: new Map(), startPickFirst };
   return () => {
     stopPickFirst?.();
     stopPickFirst = null;
+    grips.dispose();
     unbindDelete();
     unbindKeys();
     unsubscribeSelection();

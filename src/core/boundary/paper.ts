@@ -16,7 +16,7 @@ const PAPER_SIZES_MM: Readonly<Record<Exclude<PaperSize, "custom">, Vec2>> = {
  *
  * The sheet is laid out in projected metres, turned counter-clockwise by its own rotation about
  * its centre, and only then converted to local coordinates. Its ground footprint therefore does
- * not depend on the base point or its rotation (ruling R26); a base rotation of minus the frame
+ * not depend on the base point or its rotation; a base rotation of minus the frame
  * rotation makes the sheet axis-aligned in the drawing.
  *
  * @param choice - The paper boundary choice.

@@ -221,6 +221,12 @@ export interface Controller {
    */
   highlight(ids: readonly EntityId[]): void;
   /**
+   * Shows draggable vertex grips on the map for selected lines and polylines.
+   * @param points - Grip positions in drawing coordinates; an empty list clears them.
+   * @param active - Optional grip currently being dragged or moved.
+   */
+  setGrips(points: readonly Vec2[], active?: Vec2 | null): void;
+  /**
    * Shows a one-shot note in front of the running command's prompt, until the next input; does
    * nothing while no command runs.
    * @param text - The note, for example `"GeoLibre layers are too large to snap to."`.
@@ -821,6 +827,10 @@ export function createController(
     },
     setOrtho,
     highlight: setHighlight,
+    setGrips(points, active = null) {
+      if (disposed) return;
+      overlay.setGrips(points, active);
+    },
     note(text) {
       if (disposed || !session) return;
       session.message = text;

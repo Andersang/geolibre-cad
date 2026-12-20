@@ -50,18 +50,25 @@ export interface DrawOverlay {
    * @param drawing - The drawing, for its dimension style.
    */
   setSelection(entities: readonly DrawEntity[], drawing: Drawing): void;
+  /**
+   * Shows draggable vertex grips for selected lines and polylines.
+   * @param points - Grip positions in drawing coordinates; an empty list clears them.
+   * @param active - Optional grip currently being dragged or moved.
+   */
+  setGrips(points: readonly Vec2[], active?: Vec2 | null): void;
   /** Removes every overlay source and style layer and stops listening to the map. */
   dispose(): void;
 }
 
 /** One overlay part, each with its own source; listed bottom first. */
-type Channel = "selection" | "preview" | "snap";
+type Channel = "selection" | "preview" | "grips" | "snap";
 
 /** The parts, bottom first. */
-const CHANNELS: readonly Channel[] = ["selection", "preview", "snap"];
+const CHANNELS: readonly Channel[] = ["selection", "preview", "grips", "snap"];
 
 /** Overlay colours (map data, not UI). */
 const HIGHLIGHT_COLOUR = "#1e88e5";
+const GRIP_ACTIVE_COLOUR = "#d32f2f";
 const SNAP_COLOUR = "#f5a300";
 
 /** Half the size of a snap marker, in pixels. */
@@ -99,9 +106,9 @@ function sourceId(channel: Channel): string {
  */
 function layerIds(channel: Channel): string[] {
   const source = sourceId(channel);
-  return channel === "snap"
-    ? [`${source}-line`]
-    : [`${source}-line`, `${source}-fill`, `${source}-text`];
+  if (channel === "snap") return [`${source}-line`];
+  if (channel === "grips") return [`${source}-circle`];
+  return [`${source}-line`, `${source}-fill`, `${source}-text`];
 }
 
 /**
@@ -134,6 +141,21 @@ function channelLayers(channel: Channel, font: string[], pxPerM: number): AddLay
         type: "line",
         source,
         paint: { "line-color": SNAP_COLOUR, "line-width": 2 },
+      },
+    ];
+  }
+  if (channel === "grips") {
+    return [
+      {
+        id: `${source}-circle`,
+        type: "circle",
+        source,
+        paint: {
+          "circle-radius": ["case", ["get", "active"], 6, 4.5],
+          "circle-color": ["case", ["get", "active"], GRIP_ACTIVE_COLOUR, HIGHLIGHT_COLOUR],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 1.5,
+        },
       },
     ];
   }
@@ -414,7 +436,7 @@ export function createDrawOverlay(
       raise(map);
       const source = map.getSource<GeoJSONSource>(sourceId(channel));
       if (source) void source.setData(fc);
-      if (channel !== "snap") {
+      if (channel !== "snap" && channel !== "grips") {
         const pxPerM = 1 / metresPerPx(map);
         if (lastPxPerM.get(channel) !== pxPerM) {
           const id = `${sourceId(channel)}-text`;
@@ -481,6 +503,20 @@ export function createDrawOverlay(
     show(channel, entitiesCollection(entities, drawing));
   };
 
+  const gripsCollection = (points: readonly Vec2[], active: Vec2 | null): FeatureCollection => {
+    if (points.length === 0) return EMPTY;
+    const features: Feature[] = points.map((p) => {
+      const [lng, lat] = toLngLat(p);
+      const isActive = active?.[0] === p[0] && active[1] === p[1];
+      return {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [lng, lat] },
+        properties: { active: isActive },
+      };
+    });
+    return { type: "FeatureCollection", features };
+  };
+
   return {
     setPreview(entities, drawing) {
       showEntities("preview", entities, drawing);
@@ -496,6 +532,9 @@ export function createDrawOverlay(
     },
     setSelection(entities, drawing) {
       showEntities("selection", entities, drawing);
+    },
+    setGrips(points, active = null) {
+      show("grips", gripsCollection(points, active));
     },
     dispose() {
       detach();

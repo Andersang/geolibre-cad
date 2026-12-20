@@ -1,5 +1,5 @@
 /**
- * Pick-first selection (ruling C-2): a click on the map selects the drawing object under it, so
+ * Pick-first selection: a click on the map selects the drawing object under it, so
  * the modify commands and the Delete key can act on it.
  * @packageDocumentation
  */

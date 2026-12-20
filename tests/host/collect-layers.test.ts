@@ -365,7 +365,7 @@ describe("readLayerStyle", () => {
   });
 });
 
-describe("map colours (C-5)", () => {
+describe("map colours", () => {
   const VIRIDIS = ["#440154", "#3b528b", "#5ec962", "#fde725"];
   // GeoLibre 3.14's Graduated colour (packages/core/src/vector-color.ts:512-517).
   const graduated = (field: string): unknown[] => [

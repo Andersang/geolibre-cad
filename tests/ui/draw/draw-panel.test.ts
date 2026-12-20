@@ -56,6 +56,7 @@ function fakeController(): FakeController {
     }),
     setOrtho: vi.fn<(on: boolean) => void>(),
     highlight: vi.fn(),
+    setGrips: vi.fn(),
     note: vi.fn<(text: string) => void>(),
     onStatus(fn) {
       listeners.add(fn);

@@ -2,6 +2,7 @@
   "name": "geolibre-cad",
   "version": "0.1.0",
   "description": "Draw CAD geometry on GeoLibre maps and export layers to DXF (AutoCAD / BricsCAD / QCAD) with companion images.",
+  "author": "Anders Ang",
   "type": "module",
   "private": true,
   "scripts": {

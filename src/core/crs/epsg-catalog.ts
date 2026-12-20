@@ -194,6 +194,6 @@ const UTM_DEFS: readonly CrsDef[] = Array.from({ length: 60 }, (_, i) => i + 1).
 
 /**
  * Every CRS bundled with the plugin: named national grids, 3857 and UTM zones 1-60 N/S. All are
- * projected and in metres; geographic CRSs such as EPSG:4326 are deliberately absent (ruling R24).
+ * projected and in metres; geographic CRSs such as EPSG:4326 are deliberately absent.
  */
 export const EPSG_CATALOG: readonly CrsDef[] = [...NAMED_DEFS, ...UTM_DEFS];

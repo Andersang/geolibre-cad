@@ -817,7 +817,7 @@ describe("flat polygons at projected coordinates (M5)", () => {
   });
 });
 
-describe("pure black and white fills (ruling)", () => {
+describe("pure black and white fills", () => {
   const square: GeoJSON.Feature = {
     type: "Feature",
     properties: {},
@@ -852,7 +852,7 @@ describe("pure black and white fills (ruling)", () => {
   });
 });
 
-describe("buildScene: keep map colours (C-5)", () => {
+describe("buildScene: keep map colours", () => {
   /** The Viridis stops of a Graduated style on `levels`, evaluated like MapLibre's `step`. */
   const VIRIDIS = [0x440154, 0x3b528b, 0x5ec962, 0xfde725];
   const hex = (n: number): string => `#${n.toString(16).padStart(6, "0")}`;

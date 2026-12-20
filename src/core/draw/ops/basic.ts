@@ -18,6 +18,85 @@ import type { DrawEntity, Drawing, EntityId, NewEntity } from "../types";
 
 const NOT_CONNECTED = "These objects do not connect end to end.";
 
+/** Identifies one draggable vertex on a line (`0` = start, `1` = end) or polyline. */
+export interface VertexRef {
+  id: EntityId;
+  index: number;
+}
+
+/**
+ * Returns the draggable grip points of an entity: both endpoints of a line, or each vertex of a
+ * polyline. Other entity types have none.
+ * @param e - The entity.
+ * @returns The grip points in drawing coordinates.
+ */
+export function entityGripPoints(e: DrawEntity): Vec2[] {
+  if (e.type === "line") return [e.a, e.b];
+  if (e.type === "polyline") return e.vertices.map((v) => v.p);
+  return [];
+}
+
+/**
+ * Moves one or more vertices of unlocked lines and polylines to a new position, keeping ids,
+ * layers, styles, polyline bulges and closed flags.
+ * @param d - The drawing.
+ * @param refs - The vertices to move.
+ * @param to - The destination point in drawing coordinates.
+ * @returns The new drawing, or `d` unchanged when no valid vertices match.
+ * @throws {@link DrawOpError} When a referenced entity is on a locked layer, or moving the vertex
+ *   would collapse a line or a non-degenerate polyline edge to zero length.
+ */
+export function moveEntityVertices(d: Drawing, refs: readonly VertexRef[], to: Vec2): Drawing {
+  if (refs.length === 0) return d;
+  const byEntity = new Map<EntityId, Set<number>>();
+  for (const ref of refs) {
+    let set = byEntity.get(ref.id);
+    if (!set) {
+      set = new Set<number>();
+      byEntity.set(ref.id, set);
+    }
+    set.add(ref.index);
+  }
+  const picked = selectUnlocked(d, [...byEntity.keys()]);
+  const pickedIds = new Set(picked.map((e) => e.id));
+  const target: Vec2 = [to[0], to[1]];
+  const entities = d.entities.map((e) => {
+    if (!pickedIds.has(e.id)) return e;
+    const indices = byEntity.get(e.id);
+    if (!indices) return e;
+    if (e.type === "line") {
+      const nextA = indices.has(0) ? target : e.a;
+      const nextB = indices.has(1) ? target : e.b;
+      if (nextA === e.a && nextB === e.b) return e;
+      if (nearPt(nextA, nextB, EPS)) throw new DrawOpError("A line cannot have zero length.");
+      return { ...e, a: nextA, b: nextB };
+    }
+    if (e.type === "polyline") {
+      const n = e.vertices.length;
+      if (n === 0) return e;
+      const vertices = e.vertices.map((v, i) => (indices.has(i) ? { ...v, p: target } : v));
+      if (vertices.every((v, i) => v === e.vertices[i])) return e;
+      const edgeCount = e.closed ? n : n - 1;
+      for (let i = 0; i < edgeCount; i++) {
+        const j = (i + 1) % n;
+        if (!indices.has(i) && !indices.has(j)) continue;
+        const origA = e.vertices[i];
+        const origB = e.vertices[j];
+        const nextA = vertices[i];
+        const nextB = vertices[j];
+        if (!origA || !origB || !nextA || !nextB) continue;
+        if (!nearPt(origA.p, origB.p, EPS) && nearPt(nextA.p, nextB.p, EPS)) {
+          throw new DrawOpError("Adjacent vertices cannot be at the same point.");
+        }
+      }
+      return { ...e, vertices };
+    }
+    return e;
+  });
+
+  return entities.some((e, i) => e !== d.entities[i]) ? { ...d, entities } : d;
+}
+
 /**
  * Removes the id from an entity.
  * @param e - The entity.

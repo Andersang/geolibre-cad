@@ -152,7 +152,7 @@ describe("PLINE", () => {
     expect(cancelled.commits).toHaveLength(0);
   });
 
-  it("keeps the polyline drawn so far, open, on Esc (ruling R-F2)", () => {
+  it("keeps the polyline drawn so far, open, on Esc", () => {
     const run = runCommand(createPolylineCommand());
     run.click([0, 0]);
     run.click([5, 0]);

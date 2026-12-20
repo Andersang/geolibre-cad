@@ -5,7 +5,7 @@ import type { ExportSettings } from "../types";
 /** Line ending used in README.txt so Windows Notepad displays it properly. */
 const EOL = "\r\n";
 
-/** Note for British National Grid, ruling R8. */
+/** Note for British National Grid. */
 const BNG_NOTE =
   "British National Grid uses a 7-parameter Helmert transformation; " +
   "absolute accuracy about 5 m versus OSTN15.";
